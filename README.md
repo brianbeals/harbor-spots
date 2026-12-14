@@ -16,7 +16,9 @@ preserve it sits in and by whether it falls on a seagrass bed, with the regulate
 drawn over the top.
 
 A conditions strip in the corner shows today's wind, water state, and storm risk, read live
-from the marine forecast at weather.brianbeals.com.
+from the marine forecast at weather.brianbeals.com. Its heading follows the forecast's verdict: good,
+caution, marginal, or no-go. On a no-go day it names the advisory, and a verdict it doesn't
+recognize is shown as no-go.
 
 ## Data sources (all public, no key required)
 

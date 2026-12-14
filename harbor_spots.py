@@ -402,6 +402,8 @@ MAP_TEMPLATE = """<!doctype html>
 .cond .good .dot,.cond.good .dot{background:#1E8449}
 .cond.caution .dot{background:#D4AC0D}
 .cond.marginal .dot{background:#C0392B}
+.cond.no-go .dot{background:#922B21;box-shadow:0 0 0 2px #F5B7B1}
+.cond.no-go .hdr{color:#922B21}
 .cond.stale .dot{background:#8A8F98}
 .cond .det{color:#6B7280}
 .cond a{color:#1B6CA8;font-weight:600;text-decoration:underline}
@@ -614,15 +616,28 @@ selectOrigin(startIdx);
       var bits = [];
       if (c.wind && c.wind.speed) bits.push((c.wind.dir ? c.wind.dir + ' ' : '') + c.wind.speed);
       if (c.water) bits.push(c.water);
-      if (c.storms) bits.push(c.storms);
+      // `storms` is thunder only since 2026-12-14; shower-only days report under `showers`.
+      if (c.storms) bits.push(c.storms); else if (c.showers) bits.push(c.showers);
       if (c.gulf_seas) bits.push('Gulf ' + c.gulf_seas);
 
-      box.className = 'cond ' + (stale ? 'stale' : (c.verdict || 'caution'));
+      // Verdicts the forecast site publishes. 'no-go' (a Small Craft Advisory or a
+      // warning) was added 2026-12-14. A value this page doesn't know is shown as
+      // the worst case, never as a neutral strip: the forecast site adds levels
+      // at the bad end, and a boating page must not read calmer than its source.
+      var HEADS = {good: 'Good boating window', caution: 'Watch the sky',
+                   marginal: 'Marginal day', 'no-go': 'No go'};
+      var verdict = !c.verdict ? 'caution' : (HEADS[c.verdict] ? c.verdict : 'no-go');
+      var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+      var adv = (verdict === 'no-go' && c.advisories && c.advisories.length)
+        ? '<div class="det">' + esc(c.advisories[0]) + '</div>' : '';
+
+      box.className = 'cond ' + (stale ? 'stale' : verdict);
       var head = stale
         ? 'Conditions ' + (ageH > 48 ? 'well out of date' : Math.round(ageH) + ' h old')
-        : ({good: 'Good boating window', caution: 'Watch the sky', marginal: 'Marginal day'}[c.verdict] || 'Conditions');
+        : (HEADS[c.verdict] || (c.verdict ? 'No go: check the forecast' : 'Conditions'));
       box.innerHTML =
         '<div class="hdr"><span class="dot"></span>' + head + '</div>'
+        + (stale ? '' : adv)
         + '<div class="det">' + bits.join(' &middot; ') + '</div>'
         + '<div class="det">' + (c.issued ? 'Issued ' + c.issued + ' &middot; ' : '')
         + '<a href="https://weather.brianbeals.com/">full forecast</a></div>';

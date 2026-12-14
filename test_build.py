@@ -103,6 +103,15 @@ def main():
     check("no low-contrast link color (#2E86C1 is 3.97:1)",
           "color:#2E86C1;font-weight" not in h)
 
+    # Conditions strip: every verdict the forecast site publishes needs a
+    # heading and a dot color here. 'no-go' arrived 2026-12-14 and the strip
+    # read "Conditions" with no dot on the worst day until it was added.
+    for v in ("good", "caution", "marginal", "no-go"):
+        check(f"conditions strip styles the '{v}' verdict", f".cond.{v} .dot{{background:" in h)
+    check("conditions strip has a heading for 'no-go'", "'no-go': 'No go'" in h)
+    check("unknown verdict falls back to the worst case",
+          "HEADS[c.verdict] ? c.verdict : 'no-go'" in h)
+
     print()
     if fail:
         print(f"FAILED: {len(fail)} check(s)")
