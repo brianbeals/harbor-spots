@@ -1,12 +1,12 @@
 # Departure points for Harbor Spots.
 #
 # The map's public boat ramps come from the FWC Florida Boat Ramp Inventory,
-# filtered to Charlotte County. That layer holds public launch ramps only, so the
+# filtered to Charlotte and Lee counties and then to RAMP_BOX. That layer holds public launch ramps only, so the
 # marinas people actually leave from are absent. This file adds them.
 #
 # Kept as a static list on purpose. "A marina people depart from" is an editorial
 # call no GIS layer encodes, the entries never move, and the weekly build already
-# leans on five external FWC and DEP services. One more service is one more thing
+# leans on six external FWC and DEP services. One more service is one more thing
 # that can rename a field and break Monday's build. This file cannot.
 #
 # The build merges these with the FWC ramps into one origin list. Each entry gets
