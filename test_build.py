@@ -112,6 +112,14 @@ def main():
     check("unknown verdict falls back to the worst case",
           "HEADS[c.verdict] ? c.verdict : 'no-go'" in h)
 
+    # Footer and disclaimer (2026-12-14): the map is personal, not the company's.
+    check("footer reads '(c) Brian Beals . brianbeals.com'",
+          '&copy; Brian Beals &middot; <a href="https://brianbeals.com">brianbeals.com</a>' in h)
+    check("no company name or SDVOSB line on the page",
+          "LLC" not in h and "veteran-owned" not in h and "SDVOSB" not in h)
+    check("planning disclaimer sits with the map legend",
+          "For planning, not navigation. Check posted signs and official FWC and NOAA charts." in h)
+
     print()
     if fail:
         print(f"FAILED: {len(fail)} check(s)")

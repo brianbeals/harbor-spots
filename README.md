@@ -108,4 +108,4 @@ unfiltered by radius, which is what lets a southern origin draw a full range rin
   part of the public build.
 
 ---
-© Brian Beals, LLC · brianbeals.com
+© Brian Beals · brianbeals.com
