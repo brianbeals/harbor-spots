@@ -15,8 +15,9 @@ actually leave from, which no GIS layer knows about. Each reef is tagged by the 
 preserve it sits in and by whether it falls on a seagrass bed, with the regulated speed zones
 drawn over the top.
 
-A conditions strip in the corner shows today's wind, water state, and storm risk, read live
-from the marine forecast at weather.brianbeals.com. Its heading follows the forecast's verdict: good,
+A conditions strip in the corner shows the wind, water state, and storm risk, read live
+from the marine forecast at weather.brianbeals.com, with the period they are for in front
+("Today:", "This evening and tonight:"). Its heading follows the forecast's verdict: good,
 caution, marginal, or no-go. On a no-go day it names the advisory, and a verdict it doesn't
 recognize is shown as no-go.
 

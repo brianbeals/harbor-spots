@@ -615,8 +615,13 @@ selectOrigin(startIdx);
       var gen = new Date(c.generated_utc);
       var ageH = (Date.now() - gen.getTime()) / 3600000;
       var stale = !isFinite(ageH) || ageH > STALE_HOURS;
+      var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
       var bits = [];
-      if (c.wind && c.wind.speed) bits.push((c.wind.dir ? c.wind.dir + ' ' : '') + c.wind.speed);
+      // `period` (since 2026-12-14) says which period the numbers are for. After
+      // the afternoon issuance that is tonight, and a bare "S 20-25 kt" read as
+      // today's wind. An older conditions.json has no period: print the wind alone.
+      if (c.wind && c.wind.speed) bits.push((c.period ? esc(c.period) + ': ' : '')
+        + (c.wind.dir ? c.wind.dir + ' ' : '') + c.wind.speed);
       if (c.water) bits.push(c.water);
       // `storms` is thunder only since 2026-12-14; shower-only days report under `showers`.
       if (c.storms) bits.push(c.storms); else if (c.showers) bits.push(c.showers);
@@ -629,7 +634,6 @@ selectOrigin(startIdx);
       var HEADS = {good: 'Good boating window', caution: 'Watch the sky',
                    marginal: 'Marginal day', 'no-go': 'No go'};
       var verdict = !c.verdict ? 'caution' : (HEADS[c.verdict] ? c.verdict : 'no-go');
-      var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
       var adv = (verdict === 'no-go' && c.advisories && c.advisories.length)
         ? '<div class="det">' + esc(c.advisories[0]) + '</div>' : '';
 

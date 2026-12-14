@@ -109,6 +109,14 @@ def main():
     for v in ("good", "caution", "marginal", "no-go"):
         check(f"conditions strip styles the '{v}' verdict", f".cond.{v} .dot{{background:" in h)
     check("conditions strip has a heading for 'no-go'", "'no-go': 'No go'" in h)
+    # The forecast's hero period is tonight after the afternoon issuance, so a
+    # bare "S 20-25 kt" could be read as today's wind. conditions.json carries
+    # `period` since 2026-12-14 and the strip prints it in front of the wind.
+    check("conditions strip prints the forecast's period with the wind",
+          "(c.period ? esc(c.period) + ': ' : '')" in h)
+    check("the period is escaped before it reaches innerHTML",
+          "var esc = function" in h and "(c.period ? esc(c.period)" in h
+          and h.index("var esc = function") < h.index("(c.period ? esc(c.period)"))
     check("unknown verdict falls back to the worst case",
           "HEADS[c.verdict] ? c.verdict : 'no-go'" in h)
 
